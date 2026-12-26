@@ -1,0 +1,124 @@
+:root {
+  --fundo: #07101f;
+  --verde: #4ae176;
+  --verde-escuro: #06582c;
+  --painel: rgba(8, 16, 24, .93);
+  --borda: #2a3646;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  font-family: Roboto, Arial, sans-serif;
+  color: #fff;
+  text-align: center;
+  padding: 20px 16px;
+  overflow-x: hidden;
+  /* céu à noite + gramado listrado */
+  background:
+    linear-gradient(to bottom, #07101f 0, #15263d 45%, #0b1d14 58%, transparent 68%),
+    repeating-linear-gradient(90deg, #1d4a1c 0 120px, #245a22 120px 240px);
+}
+
+/* refletores do estádio */
+.refletor { position: absolute; top: 250px; width: 70px; height: 40px; z-index: -1;
+  background: repeating-linear-gradient(90deg, #fff 0 12px, #9fb4cc 12px 16px);
+  box-shadow: 0 0 60px 30px rgba(210, 230, 255, .45); }
+.refletor::after { content: ""; position: absolute; left: 32px; top: 40px; width: 6px; height: 320px; background: #56657a; }
+.esq { left: 4%; transform: rotate(10deg); }
+.dir { right: 4%; transform: rotate(-10deg); }
+
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; transition: filter .2s, background .2s; }
+button:hover { filter: brightness(1.25); }
+button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+/* cabeçalho */
+.logo { display: flex; justify-content: center; align-items: center; gap: 24px; }
+.logo::before, .logo::after { content: ""; width: 22%; max-width: 340px; height: 3px; background: linear-gradient(90deg, transparent, var(--verde)); }
+.logo::after { transform: scaleX(-1); }
+.bola { font-size: 64px; }
+h1 { font-size: clamp(36px, 5vw, 68px); font-weight: 900; font-style: italic; white-space: nowrap; }
+h1 span { color: var(--verde); }
+header p { font-size: 22px; color: #c9d0da; }
+
+.gerente { position: absolute; top: 28px; right: 24px; display: flex; align-items: center; gap: 14px;
+  padding: 12px 18px; background: var(--painel); border: 1px solid var(--borda); border-radius: 14px; font-size: 14px; text-align: left; }
+.gerente strong { display: block; color: var(--verde); font-size: 18px; font-weight: 500; }
+.gerente button { background: none; border: 0; font-size: 28px; }
+
+/* cartões de modo */
+.modos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; max-width: 1310px; margin: 24px auto 28px; }
+.modos button { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 18px 36px; background: var(--painel); border: 2px solid var(--borda); border-radius: 18px; }
+.modos button::after { content: "›"; position: absolute; right: 18px; top: 50%; translate: 0 -50%; font-size: 40px; }
+.modos i { font-size: 44px; font-style: normal; }
+.modos b { font-size: 24px; }
+.modos small { font-size: 16px; color: #c9d0da; }
+.modos .ativo { background: linear-gradient(#08713a, #033d20); border-color: var(--verde); box-shadow: 0 0 20px rgba(74, 225, 118, .45); }
+
+/* painel */
+.painel { max-width: 1200px; margin: auto; padding: 22px; background: var(--painel); border: 1px solid var(--borda); border-radius: 20px; text-align: left; }
+h2 { font-size: 26px; }
+.controles { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; padding: 14px 0 20px; border-bottom: 1px solid var(--borda); font-size: 19px; }
+.quantidade { display: flex; gap: 20px; }
+.quantidade button { width: 106px; height: 52px; border-radius: 30px; border: 1px solid var(--borda); background: #151f2b; font-size: 28px; font-weight: 700; }
+.quantidade .ativo { background: #138a42; border-color: var(--verde); }
+#sortear { margin-left: auto; padding: 18px 68px; border: 0; border-radius: 12px; background: var(--verde); color: #04200f; font-weight: 700; }
+#aviso { min-height: 20px; margin: 8px 0; color: #ffd86b; }
+
+/* adicionar jogador */
+#novoJogador { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 16px; font-size: 19px; }
+#novoJogador input { flex: 1; min-width: 180px; padding: 12px 14px; background: #151f2b; border: 1px solid var(--borda); border-radius: 10px; }
+#novoJogador input:focus { outline: 2px solid var(--verde); }
+#novoJogador button { padding: 12px 24px; border: 0; border-radius: 10px; background: var(--verde); color: #04200f; font-weight: 700; }
+#listaJogadores { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin-top: 12px; }
+#listaJogadores li { padding: 4px 6px 4px 14px; background: #1b2735; border-radius: 20px; }
+#listaJogadores button { margin-left: 6px; padding: 2px 8px; background: none; border: 0; color: #ff8b95; font-size: 18px; }
+
+/* pagamentos */
+.gerente { cursor: pointer; }
+.devendo { color: #7d8794; filter: grayscale(1); }
+fieldset { margin-top: 14px; border: 1px solid var(--borda); border-radius: 8px; padding: 8px 12px; }
+dialog #pagamentos { display: block; max-height: 180px; overflow-y: auto; margin: 0; }
+dialog #pagamentos label { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+dialog #pagamentos input { width: 18px; height: 18px; margin: 0; accent-color: var(--verde); }
+
+/* goleiro */
+.acoes { display: flex; gap: 8px; }
+.time li .luva.ativo { background: #ffd23f; border-color: #fff; }
+
+/* times */
+#times { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+.time { --cor: #4ae176; --topo: #0b4a2a; border: 1px solid var(--cor); border-radius: 16px; overflow: hidden; }
+.time:nth-child(2) { --cor: #3b9cff; --topo: #06336a; }
+.time:nth-child(3) { --cor: #ffb02e; --topo: #6a4406; }
+.time:nth-child(4) { --cor: #ff5d6c; --topo: #6a1220; }
+.time h3 { display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; background: var(--topo); font-size: 26px; }
+.time h3 small { font-size: 16px; padding: 6px 12px; border-radius: 20px; background: rgba(255,255,255,.12); }
+.time ul { list-style: none; padding: 4px 20px 10px; }
+.time li { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; font-size: 19px; border-bottom: 1px solid rgba(255,255,255,.1); }
+.time li:last-child { border: 0; }
+.time li button, .remover { background: #1b2735; border: 1px solid var(--borda); border-radius: 8px; padding: 2px 12px; font-size: 14px; }
+.remover { margin: 0 20px 14px; padding: 8px 14px; }
+
+footer { margin-top: 36px; font-weight: 700; font-size: 18px; }
+
+/* configurações */
+dialog { margin: auto; width: min(400px, 92vw); padding: 24px; background: #0c1624; color: #fff; border: 1px solid var(--verde); border-radius: 16px; }
+dialog::backdrop { background: rgba(0,0,0,.7); }
+dialog label { display: block; margin-top: 14px; }
+dialog input, dialog textarea { display: block; width: 100%; margin-top: 6px; padding: 8px; background: #151f2b; border: 1px solid var(--borda); border-radius: 8px; }
+dialog div { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+dialog div button { padding: 10px 20px; border: 0; border-radius: 8px; background: #2a3646; }
+dialog .salvar { background: var(--verde); color: #04200f; font-weight: 700; }
+
+@media (max-width: 1100px) {
+  .gerente { position: static; width: fit-content; margin: 16px auto 0; }
+}
+@media (max-width: 800px) {
+  .modos { grid-template-columns: 1fr; gap: 12px; }
+  .logo::before, .logo::after, .refletor { display: none; }
+  #sortear { margin: 0; width: 100%; }
+  .quantidade button { width: 72px; }
+}

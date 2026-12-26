@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pedala FC</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="refletor esq"></div>
+  <div class="refletor dir"></div>
+
+  <header>
+    <div class="logo">
+      <span class="bola">⚽</span>
+      <h1>Pedala <span>FC</span></h1>
+    </div>
+    <p>Organize sua pelada de forma simples e rápida!</p>
+    <div class="gerente">
+      <span>👤</span>
+      <div>Gerente da Pelada<strong id="nomeGerente"></strong></div>
+      <button id="abrirConfig" aria-label="Configurações">⚙</button>
+    </div>
+  </header>
+
+  <main>
+    <nav class="modos">
+      <button data-modo="manual"><i>👥</i><b>Jogar Time x Time</b><small>Divida os times manualmente</small></button>
+      <button data-modo="sorteio" class="ativo"><i>🎲</i><b>Pelada Sorteada</b><small>Sorteie os times de forma equilibrada</small></button>
+      <button data-modo="tirar"><i>🚫</i><b>Pelada de Tirar Time</b><small>Remova um time e jogue</small></button>
+    </nav>
+
+    <section class="painel">
+      <h2 id="titulo"></h2>
+      <div class="controles">
+        <span id="pergunta"></span>
+        <div class="quantidade">
+          <button data-qtd="2" class="ativo">2</button>
+          <button data-qtd="3">3</button>
+          <button data-qtd="4">4</button>
+        </div>
+        <button id="sortear">🎲 Sortear Times</button>
+      </div>
+      <form id="novoJogador">
+        <label for="campoNome">Adicionar jogador</label>
+        <input id="campoNome" placeholder="Nome do jogador" maxlength="30" autocomplete="off">
+        <button>+ Adicionar</button>
+      </form>
+      <ul id="listaJogadores"></ul>
+      <p id="aviso" role="status"></p>
+      <div id="times"></div>
+    </section>
+  </main>
+
+  <footer>🏆 Pedala FC — Futebol entre amigos, sempre!</footer>
+
+  <dialog id="config">
+    <form method="dialog">
+      <h3>Área do gerente</h3>
+      <label>Nome do gerente<input id="campoGerente"></label>
+      <label>Jogadores (um por linha)<textarea id="campoJogadores" rows="12"></textarea></label>
+      <fieldset>
+        <legend>Marque quem já pagou</legend>
+        <div id="pagamentos"></div>
+      </fieldset>
+      <div>
+        <button value="cancelar">Cancelar</button>
+        <button value="salvar" class="salvar">Salvar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
